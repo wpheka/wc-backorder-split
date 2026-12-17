@@ -92,7 +92,8 @@ async function place(page, mode, cart) {
     await page.locator('.wc-block-components-checkout-place-order-button').click();
     // If the total still changed under the click, WooCommerce shows the notice and
     // the order is placed by clicking again, as a customer would.
-    const again = page.getByText('place your order again');
+    // The notice can print twice (the notice and its copy in another notice area).
+    const again = page.getByText('place your order again').first();
     const first = await Promise.race([
       page.waitForURL(/order-received/, { timeout: 90000 }).then(() => 'done'),
       again.waitFor({ timeout: 90000 }).then(() => 'again'),
